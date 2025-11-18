@@ -20,6 +20,7 @@ public class todolist
 
             if (file.exists()) {
             tasks.addAll(Files.readAllLines(Paths.get("todolist.txt")));
+            tasks.remove(0);
                 file.delete();
             }
 
@@ -48,15 +49,15 @@ public class todolist
                     case 1:
                         System.out.println("Enter your task");
                         task = sc.nextLine().trim();
-                        tasks.add((index + 1) + ".\t" + task);
-                        index++;
+                        tasks.add(task);
                         break;
 
                     case 2: 
                         for (String t : tasks) {
-                            System.out.println(t);
+                            System.out.println((index + 1) +".\t" + t);
+                            index++;
                         }
-
+                        index = 0;
                         System.out.println("Which task do you want to mark?");
                         conf = sc.nextInt();
                         if (conf < 1 )
@@ -64,20 +65,24 @@ public class todolist
                             System.out.println("invalid number");
                         }else
                         {
-                            tasks.set(conf, tasks.get(conf) + " (done)");
+                            tasks.set((conf-1), tasks.get(conf-1) + " (done)");
                         }
                         break;
                     
                     case 3:
                         for (String t : tasks) {
-                            System.out.println(t);
+                            System.out.println((index + 1) +".\t" + t);
+                            index++;
                         }
+                        index = 0;
                         break;
 
                     case 4:
                         for (String t : tasks) {
-                            System.out.println(t);
+                            System.out.println((index + 1) +".\t" + t);
+                            index++;
                         }
+                        index = 0;
                         System.out.println("Which task do you want to delete?");
                         conf = sc.nextInt();
                         tasks.remove(conf-1);
@@ -87,8 +92,11 @@ public class todolist
                         System.out.println("Goodbye!");
                         pw.println("=====TO DO LIST=====");
                         for (String t : tasks) {
-                            pw.println(t);
+                            pw.println((index + 1) +".\t" + t);
+                            index++;
                         }
+                        index = 0;
+                    
                         break;
                         
 
