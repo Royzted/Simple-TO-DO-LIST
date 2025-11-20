@@ -54,7 +54,8 @@ public class todolist
 
                     case 2: 
                         for (String t : tasks) {
-                            System.out.println((index + 1) +".\t" + t);
+                            String cleanPrint = t.replaceFirst("^\\d+\\.\\s*","");
+                            System.out.println((index + 1) + ".\t" + cleanPrint);
                             index++;
                         }
                         index = 0;
@@ -71,7 +72,8 @@ public class todolist
                     
                     case 3:
                         for (String t : tasks) {
-                            System.out.println((index + 1) +".\t" + t);
+                            String cleanPrint = t.replaceFirst("^\\d+\\.\\s*","");
+                            System.out.println((index + 1) + ".\t" + cleanPrint);
                             index++;
                         }
                         index = 0;
@@ -79,7 +81,8 @@ public class todolist
 
                     case 4:
                         for (String t : tasks) {
-                            System.out.println((index + 1) +".\t" + t);
+                            String cleanPrint = t.replaceFirst("^\\d+\\.\\s*","");
+                            System.out.println((index + 1) + ".\t" + cleanPrint);
                             index++;
                         }
                         index = 0;
@@ -92,7 +95,8 @@ public class todolist
                         System.out.println("Goodbye!");
                         pw.println("=====TO DO LIST=====");
                         for (String t : tasks) {
-                            pw.println((index + 1) +".\t" + t);
+                            String clean = t.replaceFirst("^\\d+\\.\\s*", "");
+                            pw.println((index + 1) + ".\t" + clean);
                             index++;
                         }
                         index = 0;
